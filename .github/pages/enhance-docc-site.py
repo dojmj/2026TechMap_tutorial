@@ -56,12 +56,12 @@ CODE_GUIDES = {
         "📍 위치: Grasp 앱 Target 내부",
     ),
     "04-FingerDistance-02.swift": (
-        "✅ 코드 추가: 약 9번째 줄과 약 74번째 줄부터",
+        "✅ 코드 추가: 약 10번째 줄과 약 76번째 줄부터",
         "📍 위치: HandTrackingManager 프로퍼티 영역과 processHandUpdates()의 wristPosition 계산 아래",
     ),
     "04-FingerDistance-03.swift": (
-        "🔄 코드 교체: 약 74번째 줄부터",
-        "📍 위치: processHandUpdates() 내부의 기존 indexDistance 출력 부분",
+        "🔄 코드 교체: 약 76번째 줄부터",
+        "📍 위치: processHandUpdates() 내부의 기존 indexDistance 계산과 출력 부분",
     ),
     "05-GraspProgress-01.swift": (
         "✅ 코드 추가: 약 11번째 줄부터",
@@ -72,8 +72,8 @@ CODE_GUIDES = {
         "📍 위치: GraspDetector 구조체 내부, closureProgress(distance:) 메서드 아래",
     ),
     "05-GraspProgress-03.swift": (
-        "✅ 코드 추가: 약 90번째 줄부터",
-        "📍 위치: processHandUpdates() 내부, 다섯 손가락 Position과 wristPosition 계산 아래",
+        "✅ 코드 추가: 약 109번째 줄부터",
+        "📍 위치: processHandUpdates() 내부, 다섯 손가락 거리값을 출력하는 print 바로 아래",
     ),
     "06-SphereVisibility-01.swift": (
         "📄 새 파일 생성: 약 1번째 줄부터",
@@ -88,63 +88,101 @@ CODE_GUIDES = {
         "📍 위치: HandTrackingManager 프로퍼티 영역, processHandUpdates()의 graspProgress 계산 아래, 클래스 하단",
     ),
     "06-SphereVisibility-04.swift": (
-        "✏️ 코드 수정: 약 40번째 줄과 약 49번째 줄",
+        "✏️ 코드 수정: 약 36번째 줄과 약 42번째 줄",
         "📍 위치: processHandUpdates() 내부의 isTracked guard와 skeleton guard",
     ),
 }
 
-# Each resource is a focused teaching excerpt rather than a full source-file snapshot.
-# Explicit line numbers keep the emphasis aligned with the action described in the step.
-CODE_HIGHLIGHTS = {
-    "01-ProjectSetup-04.swift": (6, *range(10, 13)),
-    "01-ProjectSetup-05.swift": (*range(4, 9), *range(11, 22), 25),
-    "02-HandTracking-01.swift": tuple(range(1, 10)),
-    "02-HandTracking-02.swift": tuple(range(10, 22)),
-    "02-HandTracking-03.swift": (18, *range(25, 44)),
-    "02-HandTracking-04.swift": (6, 10, *range(12, 15)),
-    "03-HandJoints-01.swift": tuple(range(33, 36)),
-    "03-HandJoints-02.swift": tuple(range(37, 43)),
-    "03-HandJoints-03.swift": (*range(44, 73), *range(76, 91)),
-    "04-FingerDistance-01.swift": tuple(range(1, 11)),
-    "04-FingerDistance-02.swift": (3, *range(6, 12)),
-    "04-FingerDistance-03.swift": (
-        *range(3, 7),
-        *range(13, 17),
-        *range(18, 22),
-        *range(23, 27),
-        *range(28, 35),
-    ),
-    "05-GraspProgress-01.swift": tuple(range(11, 21)),
-    "05-GraspProgress-02.swift": tuple(range(22, 58)),
-    "05-GraspProgress-03.swift": tuple(range(6, 16)),
-    "06-SphereVisibility-01.swift": tuple(range(1, 18)),
-    "06-SphereVisibility-02.swift": tuple(range(1, 18)),
-    "06-SphereVisibility-03.swift": (
-        3,
-        5,
-        6,
-        9,
-        10,
-        *range(12, 36),
-    ),
-    "06-SphereVisibility-04.swift": (4, 5, 10, 11),
+# One entry per teaching step that displays this snapshot, in reading order.
+# Numbers refer to the displayed excerpt, which can be shorter than the app file.
+STEP_FOCUS = {
+    "01-ProjectSetup-01.swift": ["3-4", "6-9"],
+    "01-ProjectSetup-02.swift": ["3 5-8"],
+    "01-ProjectSetup-03.swift": ["4 7"],
+    "01-ProjectSetup-04.swift": ["6 10"],
+    "01-ProjectSetup-05.swift": ["4-5 7-8", "11-15", "17-19"],
+    "02-HandTracking-01.swift": ["1-2 4-5", "7-8"],
+    "02-HandTracking-02.swift": ["10 12-14", "11 16 18-20"],
+    "02-HandTracking-03.swift": ["18 25 27 29", "31-33", "35-41", "37 40"],
+    "02-HandTracking-04.swift": ["6", "12-14"],
+    "03-HandJoints-01.swift": ["33-35"],
+    "03-HandJoints-02.swift": ["37-42", "37", "38-41", "42"],
+    "03-HandJoints-03.swift": ["81-83", "85-89", "44-72", "44 49 54 59 64 69"],
+    "04-FingerDistance-01.swift": ["1 3-9"],
+    "04-FingerDistance-02.swift": ["10 76-81"],
+    "04-FingerDistance-03.swift": ["76-79 86-107"],
+    "05-GraspProgress-01.swift": ["11-19"],
+    "05-GraspProgress-02.swift": ["22-56"],
+    "05-GraspProgress-03.swift": ["109-118"],
+    "06-SphereVisibility-01.swift": ["1 4-6 8-10 13-15"],
+    "06-SphereVisibility-02.swift": ["10-21", "23-24"],
+    "06-SphereVisibility-03.swift": ["12-15", "125-126 130-153"],
+    "06-SphereVisibility-04.swift": ["36-38 42-44"],
+    "Final-GraspApp.swift": ["6 10"],
+    "Final-ContentView.swift": ["12-15 17-18"],
+    "Final-ImmersiveView.swift": ["9-11 21 23-24 26-27"],
+    "Final-HandTrackingManager.swift": ["69-72 111-118 122-127 166-168"],
+    "Final-GraspDetector.swift": ["8 11-19"],
+    "Final-GraspController.swift": ["5 14-15"],
 }
 
 
-def highlight_guide_title(title: str) -> str:
-    """Tell readers how the visual emphasis maps to the edit they should make."""
-    replacements = {
-        "📄 새 파일 생성:": "📄 새 파일 생성 · 강조된 전체 코드:",
-        "✅ 코드 추가:": "✅ 강조된 코드 추가:",
-        "✏️ 코드 수정:": "✏️ 강조된 코드 수정:",
-        "🔄 코드 교체:": "🔄 강조된 코드로 교체:",
-    }
+# These snapshots cover edits at different insertion points in the same file.
+# Use the start of each highlighted range as a landmark in the displayed file.
+STEP_LOCATIONS = {
+    "02-HandTracking-04.swift": [
+        ("✅ 코드 추가", "ImmersiveView의 body 선언 위, 구조체 프로퍼티 영역"),
+        ("✅ 코드 추가", "body 안에서 RealityView의 닫는 중괄호 바로 뒤"),
+    ],
+    "06-SphereVisibility-02.swift": [
+        ("✅ 코드 추가", "RealityView의 content 클로저 안, 기존 콘텐츠 주석 자리"),
+        ("✅ 코드 추가", "같은 클로저의 sphere.position 아래, .task 앞"),
+    ],
+    "06-SphereVisibility-03.swift": [
+        ("✅ 코드 추가", "graspDetector 아래, startTracking() 위의 프로퍼티 영역"),
+        ("✅ 코드 추가", "processHandUpdates()의 graspProgress 출력 아래와 메서드 밖 getJointPosition() 위"),
+    ],
+}
 
-    for prefix, replacement in replacements.items():
-        if title.startswith(prefix):
-            return title.replace(prefix, replacement, 1)
 
-    return title
+def focus_steps(data: dict) -> None:
+    references = data.get("references", {})
+    uses: dict[str, int] = {}
+    for section in data.get("sections", []):
+        for task in section.get("tasks", []):
+            for step in task["stepsSection"]:
+                source = step.get("code")
+                if source not in STEP_FOCUS:
+                    continue
+                index = uses.get(source, 0)
+                uses[source] = index + 1
+                file = references[source]
+                lines = file["content"]
+                highlights = []
+                for span in STEP_FOCUS[source][index].split():
+                    bounds = span.split("-")
+                    first, last = int(bounds[0]), int(bounds[-1])
+                    if not 1 <= first <= last <= len(lines):
+                        raise ValueError(f"Invalid focus {span} in {source}")
+                    highlights.extend({"line": n} for n in range(first, last + 1)
+                                      if lines[n - 1].strip())
+
+                # DocC stores highlights on a file reference. Give each use its
+                # own reference while keeping the visible filename and full code.
+                key = f"{Path(source).stem}-focus-{index + 1}.swift"
+                references[key] = dict(file, identifier=key, highlights=highlights)
+                step["code"] = key
+                if source in STEP_LOCATIONS:
+                    action, location = STEP_LOCATIONS[source][index]
+                    starts = [span.split("-")[0] for span in STEP_FOCUS[source][index].split()]
+                    position = "과 ".join(f"약 {line}번째 줄" for line in starts)
+                    step["caption"] = guide_caption((
+                        f"{action}: {position}부터", f"📍 위치: {location}"
+                    ))
+
+    for source, count in uses.items():
+        if count != len(STEP_FOCUS[source]):
+            raise ValueError(f"Expected {len(STEP_FOCUS[source])} steps for {source}, got {count}")
 
 
 def inline_content_from_text(text: str) -> list[dict[str, str]]:
@@ -166,7 +204,6 @@ def inline_content_from_text(text: str) -> list[dict[str, str]]:
 
 def guide_caption(guide: tuple[str, str]) -> list[dict[str, object]]:
     title, location = guide
-    title = highlight_guide_title(title)
     return [
         {
             "type": "paragraph",
@@ -221,13 +258,6 @@ def mark_swift_code(node: object) -> None:
             node["syntax"] = "swift"
             node["fileType"] = "swift"
 
-            resource_name = Path(identifier).name
-            highlighted_lines = CODE_HIGHLIGHTS.get(resource_name)
-            if highlighted_lines:
-                node["highlights"] = [
-                    {"line": line_number} for line_number in highlighted_lines
-                ]
-
         for value in node.values():
             mark_swift_code(value)
 
@@ -243,6 +273,7 @@ def update_json_file(json_path: Path) -> None:
         return
 
     mark_swift_code(data)
+    focus_steps(data)
     json_path.write_text(
         json.dumps(data, ensure_ascii=False, separators=(",", ":")),
         encoding="utf-8",

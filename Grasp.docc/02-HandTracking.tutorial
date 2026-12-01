@@ -28,6 +28,10 @@
             Grasp Detection
             
             이번 단계에서는 HandAnchor를 받아오는 것까지 구현합니다.
+
+            영상에서 손가락이 움직일 때 관절의 위치가 어떻게 달라지는지 살펴보세요.
+
+            @Video(source: "Skeleton_2Cycles_5s.mp4", alt: "손가락의 움직임을 손 골격으로 표현한 영상")
         }
         
         @Steps {
